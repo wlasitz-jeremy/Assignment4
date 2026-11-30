@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable, Platform, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Platform, ScrollView, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import AccountHeader from '../components/AccountHeader';
 import AccountForm from '../components/AccountForm';
@@ -187,7 +187,7 @@ export default function SignUp() {
                 {authError && <Text style={{ color: "red", textAlign: "center" }}>{authError}</Text>}
                 <Pressable disabled={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
                     <View style={styles.signupButton}>
-                        <Text style={styles.signupButtonText}>{isSubmitting ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}</Text>
+                        {isSubmitting ? (<ActivityIndicator size="small" color="black" />) : (<Text style={styles.signupButtonText}>"CREATE ACCOUNT"</Text>)}
                     </View>
                 </Pressable>
                 <Pressable onPress={() => router.replace('/logIn')}>
