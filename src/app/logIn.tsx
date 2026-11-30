@@ -34,9 +34,27 @@ export default function LogIn() {
   });
   // Constant for authentication
   const onSubmit = async (data: AuthenticationForm) => {
+    setAuthError(null);
     try {
-      setAuthError(null);
       await LogIn(data);
+
+            // setAccountUserName(data.userName);
+            // setRegisteredUserName(data.userName);
+            // setRegisteredPassword(data.passWord);
+            // setRegisteredFirstName(data.firstName);
+            // setRegisteredLastName(data.lastName);
+            // setAccountPhoneNumber(data.phoneNumber);
+            // setRegisteredPhoneNumber(data.phoneNumber);
+            // setAccountEmail(data.email);
+            // setRegisteredEmail(data.email);
+            // saveDateOfBirth(data.dateOfBirth);
+
+      if (checkedRememberMe) {
+        
+      } else {
+        
+      }
+
       router.replace("/");
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : "Log-In failed.");

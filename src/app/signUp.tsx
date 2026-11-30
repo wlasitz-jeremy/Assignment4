@@ -68,16 +68,23 @@ export default function SignUp() {
             await SignUp(data);
             setMessage("Account created successfully! If conformation is enabled please check your email.");
 
-            setAccountUserName(data.userName);
-            setRegisteredUserName(data.userName);
-            setRegisteredPassword(data.passWord);
-            setRegisteredFirstName(data.firstName);
-            setRegisteredLastName(data.lastName);
-            setAccountPhoneNumber(data.phoneNumber);
-            setRegisteredPhoneNumber(data.phoneNumber);
-            setAccountEmail(data.email);
-            setRegisteredEmail(data.email);
-            saveDateOfBirth(data.dateOfBirth);
+            // setAccountUserName(data.userName);
+            // setRegisteredUserName(data.userName);
+            // setRegisteredPassword(data.passWord);
+            // setRegisteredFirstName(data.firstName);
+            // setRegisteredLastName(data.lastName);
+            // setAccountPhoneNumber(data.phoneNumber);
+            // setRegisteredPhoneNumber(data.phoneNumber);
+            // setAccountEmail(data.email);
+            // setRegisteredEmail(data.email);
+            // saveDateOfBirth(data.dateOfBirth);
+
+            if (checkedRememberMe) {
+                
+            } else {
+            
+            }
+
             router.replace("/");
         } catch (error) {
             setAuthError(error instanceof Error ? error.message : "Sign-Up failed.");
