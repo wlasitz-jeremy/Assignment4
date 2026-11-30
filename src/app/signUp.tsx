@@ -110,7 +110,7 @@ export default function SignUp() {
                 render={({ field: { onChange, value } }) => (
                     <AccountForm 
                         AccountFormText={label} 
-                        AccountInformation={value}
+                        AccountInformation={value ?? ""}
                         onChangeText={onChange}
                         secureText={secure}
                     />
