@@ -9,6 +9,7 @@ import { useUser } from "../context/UserContext";
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { RegistrationForm, RegistrationFormInput, registrationSchema } from '../schema/registrationSchema';
+import { useAuth } from '../context/AuthContext';
 
 /*
 SignUp screen allows the user to create an account by filling out the registration form details.
@@ -27,6 +28,10 @@ export default function SignUp() {
     const [checkedTermsConditions, setCheckedTermsConditions] = useState(false);
     const [dateOfBirth, setDateOfBirth] = useState<Date | null>(null);
     
+    const { SignUp } = useAuth();
+    const [authError, setAuthError] = useState<string | null>(null);
+    const [message, setMessage] = useState<string | null>(null);
+
     const {
         setAccountUserName,
         setAccountPhoneNumber,
@@ -39,10 +44,11 @@ export default function SignUp() {
         setRegisteredEmail,
         setDateOfBirth: saveDateOfBirth,
     } = useUser();
+
     const { control, 
         handleSubmit, 
         setValue,
-        formState: {errors}, 
+        formState: {errors, isSubmitting}, 
     } = useForm<RegistrationFormInput, any, RegistrationForm>({
         resolver: zodResolver(registrationSchema),
         defaultValues: {
@@ -56,18 +62,26 @@ export default function SignUp() {
         },
         mode: "onBlur",
     })
-    const onSubmit = (data: RegistrationForm) => {
-        setAccountUserName(data.userName);
-        setRegisteredUserName(data.userName);
-        setRegisteredPassword(data.passWord);
-        setRegisteredFirstName(data.firstName);
-        setRegisteredLastName(data.lastName);
-        setAccountPhoneNumber(data.phoneNumber);
-        setRegisteredPhoneNumber(data.phoneNumber);
-        setAccountEmail(data.email);
-        setRegisteredEmail(data.email);
-        saveDateOfBirth(dateOfBirth);
-        router.replace("/");
+    const onSubmit = async (data: RegistrationForm) => {
+        setAuthError(null);
+        try {
+            await SignUp(data);
+            setMessage("Account created successfully! If conformation is enabled please check your email.");
+
+            setAccountUserName(data.userName);
+            setRegisteredUserName(data.userName);
+            setRegisteredPassword(data.passWord);
+            setRegisteredFirstName(data.firstName);
+            setRegisteredLastName(data.lastName);
+            setAccountPhoneNumber(data.phoneNumber);
+            setRegisteredPhoneNumber(data.phoneNumber);
+            setAccountEmail(data.email);
+            setRegisteredEmail(data.email);
+            saveDateOfBirth(data.dateOfBirth);
+            router.replace("/");
+        } catch (error) {
+            setAuthError(error instanceof Error ? error.message : "Sign-Up failed.");
+        }
     }
     const openAndroidDatePicker = () => {
         DateTimePickerAndroid.open({
@@ -84,120 +98,44 @@ export default function SignUp() {
         })
     }
 
+    const field = (
+        name: "firstName" | "lastName" | "phoneNumber" | "email" | "userName" | "passWord",
+        label: string,
+        secure = false,
+    ) => (
+        <View key={name}>
+            <Controller 
+                control={control}
+                name={name}
+                render={({ field: { onChange, value } }) => (
+                    <AccountForm 
+                        AccountFormText={label} 
+                        AccountInformation={value}
+                        onChangeText={onChange}
+                        secureText={secure}
+                    />
+                )}
+            />
+            {errors[name]?.message && (
+                <Text style={{color: "red", marginLeft: "10%"}}>
+                    {errors[name]?.message}
+                </Text>
+            )}
+        </View>
+    );
+
     return (
         // Main container for the signup screen
         <View style={styles.container}>
             <AccountHeader AccountHeaderText="Cardfolio"></AccountHeader>
             <ScrollView style={styles.forms}>
                 <View style={styles.forms}>
-                    <View>
-                    <Controller 
-                        control={control}
-                        name='firstName'
-                        render={({ field: { onChange, value } }) => (
-                            <AccountForm 
-                                AccountFormText="First Name" 
-                                AccountInformation={value}
-                                onChangeText={onChange}
-                            />
-                        )}
-                    />
-                    {errors.firstName && (
-                        <Text style={{color: "red", marginLeft: "10%"}}>
-                            {errors.firstName.message}
-                        </Text>
-                    )}
-                    </View>
-                    <View>
-                    <Controller 
-                        control={control}
-                        name='lastName'
-                        render={({ field: { onChange, value } }) => (
-                            <AccountForm 
-                                AccountFormText="Last Name" 
-                                AccountInformation={value}
-                                onChangeText={onChange}
-                            />
-                        )}
-                    />
-                    {errors.lastName && (
-                        <Text style={{color: "red", marginLeft: "10%"}}>
-                            {errors.lastName.message}
-                        </Text>
-                    )}
-                    </View>
-                    <View>
-                    <Controller 
-                        control={control}
-                        name='phoneNumber'
-                        render={({ field: { onChange, value } }) => (
-                            <AccountForm 
-                                AccountFormText="Phone Number" 
-                                AccountInformation={value}
-                                onChangeText={onChange}
-                            />
-                        )}
-                    />
-                    {errors.phoneNumber && (
-                        <Text style={{color: "red", marginLeft: "10%"}}>
-                            {errors.phoneNumber.message}
-                        </Text>
-                    )}
-                    </View>
-                    <View>
-                    <Controller 
-                        control={control}
-                        name='email'
-                        render={({ field: { onChange, value } }) => (
-                            <AccountForm 
-                                AccountFormText="Email Address" 
-                                AccountInformation={value}
-                                onChangeText={onChange}
-                            />
-                        )}
-                    />
-                    {errors.email && (
-                        <Text style={{color: "red", marginLeft: "10%"}}>
-                            {errors.email.message}
-                        </Text>
-                    )}
-                    </View>
-                    <View>
-                    <Controller 
-                        control={control}
-                        name='userName'
-                        render={({ field: { onChange, value } }) => (
-                            <AccountForm 
-                                AccountFormText="Username" 
-                                AccountInformation={value}
-                                onChangeText={onChange}
-                            />
-                        )}
-                    />
-                    {errors.userName && (
-                        <Text style={{color: "red", marginLeft: "10%"}}>
-                            {errors.userName.message}
-                        </Text>
-                    )}
-                    </View>
-                    <View>
-                    <Controller 
-                        control={control}
-                        name='passWord'
-                        render={({ field: { onChange, value } }) => (
-                            <AccountForm 
-                                AccountFormText="Password" 
-                                AccountInformation={value}
-                                onChangeText={onChange}
-                            />
-                        )}
-                    />
-                    {errors.passWord && (
-                        <Text style={{color: "red", marginLeft: "10%"}}>
-                            {errors.passWord.message}
-                        </Text>
-                    )}
-                    </View>
+                    {field("firstName", "First Name")}
+                    {field("lastName", "Last Name")}
+                    {field("phoneNumber", "Phone Number")}
+                    {field("email", "Email Address")}
+                    {field("userName", "Username")}
+                    {field("passWord", "Password", true)}
                     <View style={styles.dateSection}>
                         <View style={styles.dateForm}>
                             <Text style={Platform.OS === "android" ? styles.formTitleAndroid : styles.formTitle}>
@@ -246,9 +184,10 @@ export default function SignUp() {
                     </View>
                 </View>
                 {/* Create Account button */}
-                <Pressable onPress={() => void handleSubmit(onSubmit)()}>
+                {authError && <Text style={{ color: "red", textAlign: "center" }}>{authError}</Text>}
+                <Pressable disabled={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
                     <View style={styles.signupButton}>
-                        <Text style={styles.signupButtonText}>CREATE ACCOUNT</Text>
+                        <Text style={styles.signupButtonText}>{isSubmitting ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}</Text>
                     </View>
                 </Pressable>
                 <Pressable onPress={() => router.replace('/logIn')}>

@@ -8,13 +8,15 @@ import {
     useState 
 } from "react";
 import { supabase } from "../lib/supabase";
+import type { RegistrationForm } from "../schema/registrationSchema";
+import type { AuthenticationForm } from "../schema/authenticationSchema";
 
 type AuthContextType = {
     session: Session | null;
     user: User | null;
     isLoading: boolean;
-    LogIn: (email: string, password: string) => Promise<void>;
-    SignUp: (email: string, password: string) => Promise<void>;
+    LogIn: (authentication: AuthenticationForm) => Promise<void>;
+    SignUp: (registration: RegistrationForm) => Promise<void>;
     SignOut: () => Promise<void>;
 };
 
@@ -42,18 +44,27 @@ export function AuthProvider({ children }: PropsWithChildren) {
         };
     }, []);
 
-    const LogIn = async (email: string, password: string) => {
+    const LogIn: AuthContextType["LogIn"] = async (authentication) => {
         const { error } = await supabase.auth.signInWithPassword({ 
-            email: email.trim(), 
-            password, 
+            email: authentication.email.trim(),
+            password: authentication.passWord,
         });
         if(error) throw error;
     };
 
-    const SignUp = async (email: string, password: string) => {
+    const SignUp: AuthContextType["SignUp"] = async (registration) => {
         const { error } = await supabase.auth.signUp({ 
-            email: email.trim(), 
-            password, 
+            email: registration.email.trim(),
+            password: registration.passWord,
+            options: {
+                data: {
+                    username: registration.userName.trim(),
+                    first_name: registration.firstName.trim(),
+                    last_name: registration.lastName.trim(),
+                    phone_number: registration.phoneNumber,
+                    date_of_birth: registration.dateOfBirth?.toISOString() ?? null,
+                },
+            },
         });
         if(error) throw error;
     };

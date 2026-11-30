@@ -4,6 +4,7 @@ type Props = {
   AccountFormText: string;
   AccountInformation?: string;
   onChangeText?: (text: string) => void;
+  secureText?: boolean;
 };
 
 // Main Account function
@@ -13,6 +14,7 @@ export default function AccountForm({
   AccountFormText,
   AccountInformation,
   onChangeText,
+  secureText = false,
 }: Props) {
   return (
     <View style={styles.formContainer}>
@@ -24,6 +26,7 @@ export default function AccountForm({
           style={styles.textInput}
           value={AccountInformation}
           onChangeText={onChangeText}
+          secureTextEntry={secureText}
         />
       </View>
     </View>

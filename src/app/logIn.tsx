@@ -1,96 +1,81 @@
-import { View, Text, StyleSheet, Pressable, Alert } from "react-native";
+import { View, Text, StyleSheet, Pressable } from "react-native";
 import { useRouter } from "expo-router";
 import AccountHeader from "../components/AccountHeader";
 import AccountForm from "../components/AccountForm";
 import { Checkbox } from "expo-checkbox";
 import { useState } from "react";
-import { useUser } from "../context/UserContext";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import {
   AuthenticationForm,
   authenticationSchema,
 } from "../schema/authenticationSchema";
+import { useAuth } from "../context/AuthContext";
 
 // Component for the LogIn screen
 export default function LogIn() {
   // Initialize the router for navigation
   const router = useRouter();
   const [checkedRememberMe, setCheckedRememberMe] = useState(false);
-  const { registeredUserName, registeredPassword, setAccountUserName } =
-    useUser();
+  const { LogIn } = useAuth();
+  const [authError, setAuthError] = useState<string | null>(null);
+
   const {
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<AuthenticationForm>({
     resolver: zodResolver(authenticationSchema),
     defaultValues: {
-      userName: "",
+      email: "",
       passWord: "",
     },
     mode: "onBlur",
   });
   // Constant for authentication
-  const onSubmit = (data: AuthenticationForm) => {
-    // Uses an if statement to determine if the username and password is correct
-    // if not it will return an error message
-    if (
-      data.userName === registeredUserName &&
-      data.passWord === registeredPassword
-    ) {
-      setAccountUserName(data.userName);
+  const onSubmit = async (data: AuthenticationForm) => {
+    try {
+      setAuthError(null);
+      await LogIn(data);
       router.replace("/");
-    } else {
-      Alert.alert("Login failed", "Username or password is incorrect.");
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "Log-In failed.");
     }
   };
+
+  const field = (
+    name: "email" | "passWord",
+    label: string,
+    secure = false,
+  ) => (
+    <View key={name}>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field: { onChange, value } }) => (
+          <AccountForm
+            AccountFormText={label}
+            AccountInformation={value}
+            onChangeText={onChange}
+            secureText={secure}
+          />
+        )}
+      />
+      {errors[name]?.message && (
+        <Text style={{ color: "red", marginLeft: "10%" }}>
+          {errors[name]?.message}
+        </Text>
+      )}
+    </View>
+  );
 
   return (
     // Main container for the welcome screen
     <View style={styles.container}>
       <AccountHeader AccountHeaderText="Cardfolio"></AccountHeader>
       <View style={styles.forms}>
-        <View>
-          {/*Controller where the user inputs their username*/}
-          <Controller
-            control={control}
-            name="userName"
-            render={({ field: { onChange, value } }) => (
-              <AccountForm
-                AccountFormText="Username"
-                AccountInformation={value}
-                onChangeText={onChange}
-              />
-            )}
-          />
-          {/* will display incorrect username here */}
-          {errors.userName && (
-            <Text style={{ color: "red", marginLeft: "10%" }}>
-              {errors.userName.message}
-            </Text>
-          )}
-        </View>
-        <View>
-          {/*Conroller for password*/}
-          <Controller
-            control={control}
-            name="passWord"
-            render={({ field: { onChange, value } }) => (
-              <AccountForm
-                AccountFormText="Password"
-                AccountInformation={value}
-                onChangeText={onChange}
-              />
-            )}
-          />
-          {/*Incorrect handle for password*/}
-          {errors.passWord && (
-            <Text style={{ color: "red", marginLeft: "10%" }}>
-              {errors.passWord.message}
-            </Text>
-          )}
-        </View>
+        {field("email", "Email Address")}
+        {field("passWord", "Password", true)}
       </View>
       <View>
         <View style={styles.checkBoxRow}>
@@ -107,8 +92,9 @@ export default function LogIn() {
             <Text>Forgot Password?</Text>
           </View>
         </View>
+        {authError && <Text style={{ color: "red", textAlign: "center" }}>{authError}</Text>}
         {/* Log In button */}
-        <Pressable onPress={() => void handleSubmit(onSubmit)()}>
+        <Pressable disabled={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
           <View style={styles.loginButton}>
             <Text style={styles.loginButtonText}>LOGIN</Text>
           </View>
