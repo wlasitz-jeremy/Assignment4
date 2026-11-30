@@ -79,11 +79,11 @@ export default function SignUp() {
             // setRegisteredEmail(data.email);
             // saveDateOfBirth(data.dateOfBirth);
 
-            if (checkedRememberMe) {
+            // if (checkedRememberMe) {
                 
-            } else {
+            // } else {
             
-            }
+            // }
 
             router.replace("/");
         } catch (error) {
