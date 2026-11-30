@@ -187,7 +187,7 @@ export default function SignUp() {
                 {authError && <Text style={{ color: "red", textAlign: "center" }}>{authError}</Text>}
                 <Pressable disabled={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
                     <View style={styles.signupButton}>
-                        {isSubmitting ? (<ActivityIndicator size="small" color="black" />) : (<Text style={styles.signupButtonText}>"CREATE ACCOUNT"</Text>)}
+                        {isSubmitting ? (<ActivityIndicator size="small" color="black" />) : (<Text style={styles.signupButtonText}>CREATE ACCOUNT</Text>)}
                     </View>
                 </Pressable>
                 <Pressable onPress={() => router.replace('/logIn')}>
