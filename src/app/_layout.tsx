@@ -17,7 +17,7 @@ function AuthGuard({ children }: PropsWithChildren) {
     const inPublicAuthScreen = segments[0] === "logIn" || segments[0] === "signUp";
 
     if(!session && inTabGroup) router.replace("/logIn");
-    else if(session && inPublicAuthScreen) router.replace("/(tabs)/index");
+    else if(session && inPublicAuthScreen) router.replace("/");
   }, [session, isLoading, segments, router]);
 
   if(isLoading) return (

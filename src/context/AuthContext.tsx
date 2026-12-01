@@ -29,7 +29,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     useEffect(() => {
         let isMounted = true;
         supabase.auth.getSession().then(({ data, error }) => {
-            if (isMounted) return;
+            if (!isMounted) return;
             if (error) console.warn("Session restore failed: ", error.message);
             setSession(data.session ?? null);
             setIsLoading(false);

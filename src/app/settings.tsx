@@ -1,18 +1,21 @@
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, View, StyleSheet } from "react-native";
 import { useAuth } from "../context/AuthContext";
+import { useRouter } from "expo-router";
 
 export default function Settings() {
 
     const { SignOut } = useAuth();
     const [error, setError] = useState<string | null>(null);
     const [isSigningOut, setIsSigningOut] = useState<boolean>(false);
+    const router = useRouter();
 
     const handleSignOut = async () => {
         try {
             setError(null);
             setIsSigningOut(true);
             await SignOut();
+            router.replace("/welcome");
         } catch (e) {
             setError(e instanceof Error ? e.message : "An error occurred while signing out.");
             setIsSigningOut(false);
