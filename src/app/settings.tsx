@@ -23,11 +23,11 @@ export default function Settings() {
         <View style={styles.container}>
             <Text style={styles.title}>Settings</Text>
             {error && <Text style={styles.error}>{error}</Text>}    
-            <Pressable onPress={handleSignOut} style={styles.button} disabled={isSigningOut}>
+            <Pressable onPress={handleSignOut} style={styles.signOutButton} disabled={isSigningOut}>
                 {isSigningOut ? (
                     <ActivityIndicator size="small" color="#fff" />
                 ) : (
-                    <Text style={styles.buttonText}>Sign Out</Text>
+                    <Text style={styles.signOutText}>Sign Out</Text>
                 )}    
             </Pressable>  
         </View>          
@@ -48,11 +48,11 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   error: { color: "#b91c1c", marginBottom: 12 },
-  button: {
+  signOutButton: {
     backgroundColor: "#dc2626",
     padding: 14,
     borderRadius: 10,
     alignItems: "center",
   },
-  buttonText: { color: "white", fontWeight: "700" },
+  signOutText: { color: "white", fontWeight: "700" },
 });
