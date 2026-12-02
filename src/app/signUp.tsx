@@ -5,7 +5,6 @@ import AccountForm from '../components/AccountForm';
 import { useState } from 'react';
 import { Checkbox } from 'expo-checkbox';
 import DateTimePicker, {DateTimePickerAndroid } from "@react-native-community/datetimepicker";
-import { useUser } from "../context/UserContext";
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { RegistrationForm, RegistrationFormInput, registrationSchema } from '../schema/registrationSchema';
@@ -32,19 +31,6 @@ export default function SignUp() {
     const [authError, setAuthError] = useState<string | null>(null);
     const [message, setMessage] = useState<string | null>(null);
 
-    const {
-        setAccountUserName,
-        setAccountPhoneNumber,
-        setAccountEmail,
-        setRegisteredUserName,
-        setRegisteredPassword,
-        setRegisteredFirstName,
-        setRegisteredLastName,
-        setRegisteredPhoneNumber,
-        setRegisteredEmail,
-        setDateOfBirth: saveDateOfBirth,
-    } = useUser();
-
     const { control, 
         handleSubmit, 
         setValue,
@@ -62,29 +48,12 @@ export default function SignUp() {
         },
         mode: "onBlur",
     })
+    // Constant for authentication via the SignUp function from the AuthContext using the data from the registration form and navigating to the home page after successful account creation. 
     const onSubmit = async (data: RegistrationForm) => {
         setAuthError(null);
         try {
             await SignUp(data);
             setMessage("Account created successfully! If conformation is enabled please check your email.");
-
-            // setAccountUserName(data.userName);
-            // setRegisteredUserName(data.userName);
-            // setRegisteredPassword(data.passWord);
-            // setRegisteredFirstName(data.firstName);
-            // setRegisteredLastName(data.lastName);
-            // setAccountPhoneNumber(data.phoneNumber);
-            // setRegisteredPhoneNumber(data.phoneNumber);
-            // setAccountEmail(data.email);
-            // setRegisteredEmail(data.email);
-            // saveDateOfBirth(data.dateOfBirth);
-
-            // if (checkedRememberMe) {
-                
-            // } else {
-            
-            // }
-
             router.replace("/");
         } catch (error) {
             setAuthError(error instanceof Error ? error.message : "Sign-Up failed.");
@@ -105,6 +74,7 @@ export default function SignUp() {
         })
     }
 
+    // Helper function to render form fields based on the field name and label.
     const field = (
         name: "firstName" | "lastName" | "phoneNumber" | "email" | "userName" | "passWord",
         label: string,
@@ -194,6 +164,7 @@ export default function SignUp() {
                 {authError && <Text style={{ color: "red", textAlign: "center" }}>{authError}</Text>}
                 <Pressable disabled={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
                     <View style={styles.signupButton}>
+                        {/* Show a loading indicator while the form is submitting, otherwise show the "CREATE ACCOUNT" text */}
                         {isSubmitting ? (<ActivityIndicator size="small" color="black" />) : (<Text style={styles.signupButtonText}>CREATE ACCOUNT</Text>)}
                     </View>
                 </Pressable>

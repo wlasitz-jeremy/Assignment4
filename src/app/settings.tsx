@@ -3,13 +3,16 @@ import { ActivityIndicator, Pressable, Text, View, StyleSheet } from "react-nati
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "expo-router";
 
+// Settings component that provides a user interface for signing out of the application.
 export default function Settings() {
 
+    // Access the SignOut function from the AuthContext and manage local state for error handling and loading state.
     const { SignOut } = useAuth();
     const [error, setError] = useState<string | null>(null);
     const [isSigningOut, setIsSigningOut] = useState<boolean>(false);
     const router = useRouter();
 
+    // Function to handle the sign-out process. It manages the loading state and error handling during the sign-out operation catching any errors.
     const handleSignOut = async () => {
         try {
             setError(null);
@@ -22,6 +25,7 @@ export default function Settings() {
         }
     };
 
+    // Render the settings screen with a sign-out button and display any errors that occur during the sign-out process.
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Settings</Text>
@@ -37,6 +41,7 @@ export default function Settings() {
     );
 }
 
+// Styles for the Settings component, including layout, text, and button styles.
 const styles = StyleSheet.create({
   container: {
     flex: 1,

@@ -37,30 +37,13 @@ export default function LogIn() {
     setAuthError(null);
     try {
       await LogIn(data);
-
-            // setAccountUserName(data.userName);
-            // setRegisteredUserName(data.userName);
-            // setRegisteredPassword(data.passWord);
-            // setRegisteredFirstName(data.firstName);
-            // setRegisteredLastName(data.lastName);
-            // setAccountPhoneNumber(data.phoneNumber);
-            // setRegisteredPhoneNumber(data.phoneNumber);
-            // setAccountEmail(data.email);
-            // setRegisteredEmail(data.email);
-            // saveDateOfBirth(data.dateOfBirth);
-
-      // if (checkedRememberMe) {
-        
-      // } else {
-        
-      // }
-
       router.replace("/");
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : "Log-In failed.");
     }
   };
 
+  // Function to render a form field with validation and error handling
   const field = (
     name: "email" | "passWord",
     label: string,
@@ -114,6 +97,7 @@ export default function LogIn() {
         {/* Log In button */}
         <Pressable disabled={isSubmitting} onPress={() => void handleSubmit(onSubmit)()}>
           <View style={styles.loginButton}>
+            {/* Show a loading indicator while the form is submitting, otherwise show the login text. */}
             {isSubmitting ? (<ActivityIndicator size="small" color="black" />) : (<Text style={styles.loginButtonText}>LOGIN</Text>)}
           </View>
         </Pressable>
