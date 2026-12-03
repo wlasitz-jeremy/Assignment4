@@ -1,10 +1,12 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-
+// Tab bar functionality
 export default function TabBarLayout() {
   return (
+    // Create the Tab bar screen
     <Tabs
-    backBehavior="history"
+      // Returns to the prevoius page in the navigation stack
+      backBehavior="history"
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
@@ -21,6 +23,7 @@ export default function TabBarLayout() {
         },
       }}
     >
+      {/* Goes to the Main Page of the app */}
       <Tabs.Screen
         name="index"
         options={{
@@ -33,6 +36,7 @@ export default function TabBarLayout() {
           ),
         }}
       />
+      {/* Card Scanner Tab */}
       <Tabs.Screen
         name="cardScanner"
         options={{
