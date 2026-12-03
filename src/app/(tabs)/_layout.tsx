@@ -1,12 +1,10 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-// Tab bar functionality
+
 export default function TabBarLayout() {
   return (
-    // Create the Tab bar screen
     <Tabs
-      // Returns the hardware
-      backBehavior="history"
+    backBehavior="history"
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
