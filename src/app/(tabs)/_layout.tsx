@@ -52,6 +52,7 @@ export default function TabBarLayout() {
           ),
         }}
       />
+      {/* Universal Search Tab */}
       <Tabs.Screen
         name="universalSearch"
         options={{
@@ -64,6 +65,7 @@ export default function TabBarLayout() {
           ),
         }}
       />
+      {/* Collections Tab */}
       <Tabs.Screen
         name="collections"
         options={{
